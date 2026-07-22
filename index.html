@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="以互動數據圖認識臺灣 PM2.5 手動監測方法與最新官方資料。">
+  <meta name="theme-color" content="#132b45">
+  <title>微粒觀測誌｜PM2.5 手動監測數據</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="微粒觀測誌首頁">
+      <span class="brand-orbit" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>微粒觀測誌<small>PARTICLE FIELD NOTES</small></span>
+    </a>
+    <button class="menu-button" type="button" aria-controls="site-nav" aria-expanded="false">選單</button>
+    <nav id="site-nav" aria-label="主要導覽">
+      <a href="#chart">數據圖</a>
+      <a href="#method">監測方法</a>
+      <a href="#read">讀懂資料</a>
+    </nav>
+    <a class="official-link" href="https://airtw.moenv.gov.tw/CHT/EnvMonitoring/Central/spm.aspx" target="_blank" rel="noopener noreferrer">環境部原始頁面 ↗</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="kicker">PM<sub>2.5</sub> MANUAL MONITORING</p>
+        <h1>看不見的微粒，<br><em>如何被精準量測？</em></h1>
+        <p class="lead">手動監測連續採樣 24 小時，經調理、量測與品保程序，成為空氣品質標準所依循的 PM<sub>2.5</sub> 監測基準。</p>
+        <a class="button" href="#chart">進入數據觀測 <span aria-hidden="true">↓</span></a>
+        <p class="hero-source">資料整理自環境部空氣品質監測網及環境資料開放平臺</p>
+      </div>
+      <div class="hero-art" aria-label="空氣中細懸浮微粒尺度示意">
+        <div class="sun-disc"><span>2.5</span><small>μm 以下</small></div>
+        <div class="particle p1"></div><div class="particle p2"></div><div class="particle p3"></div><div class="particle p4"></div><div class="particle p5"></div><div class="particle p6"></div>
+        <div class="scale-line"><span>PM<sub>2.5</sub></span><i></i><strong>頭髮直徑約 70 μm</strong></div>
+        <p class="art-label">FINE PARTICULATE MATTER</p>
+      </div>
+    </section>
+
+    <section class="fact-strip" aria-label="手動監測重要資訊">
+      <article><span>01</span><strong>31</strong><p>全國手動監測站</p></article>
+      <article><span>02</span><strong>24<small> hr</small></strong><p>每次連續採樣時間</p></article>
+      <article><span>03</span><strong>3<small> days</small></strong><p>人工放樣與取樣週期</p></article>
+      <article><span>04</span><strong>≈20<small> days</small></strong><p>完成分析與品保所需時間</p></article>
+    </section>
+
+    <section class="chart-section" id="chart">
+      <div class="section-title">
+        <div><p class="kicker dark">DATA EXPLORER · NORTH</p><h2>北部測站最新數據</h2></div>
+        <p>環境部開放資料截至 2026/07/01 的最新 10 筆手動監測結果。選取測站，觀察每三日採樣的濃度變化。</p>
+      </div>
+
+      <div class="chart-controls" aria-label="測站選擇">
+        <button class="station-button active" type="button" data-station="基隆" aria-pressed="true"><span class="dot keelung"></span>基隆 <b>8.7</b></button>
+        <button class="station-button" type="button" data-station="汐止" aria-pressed="false"><span class="dot xizhi"></span>汐止 <b>9.7</b></button>
+        <button class="station-button" type="button" data-station="板橋" aria-pressed="false"><span class="dot banqiao"></span>板橋 <b>10.1</b></button>
+        <button class="station-button" type="button" data-station="士林" aria-pressed="false"><span class="dot shilin"></span>士林 <b>9.7</b></button>
+      </div>
+
+      <div class="chart-layout">
+        <div class="chart-wrap">
+          <div class="chart-heading">
+            <div><span id="selected-station">基隆測站</span><strong id="selected-value">8.7 <small>μg/m³</small></strong></div>
+            <p id="chart-summary">平均 8.7 · 最低 3 · 最高 17 μg/m³</p>
+          </div>
+          <svg id="line-chart" viewBox="0 0 860 390" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">北部 PM2.5 手動監測最新折線圖</title>
+            <desc id="chart-desc">目前顯示基隆測站，2026年6月4日至7月1日共10次採樣，平均濃度為每立方公尺8.7微克。</desc>
+            <g id="grid-layer"></g>
+            <g id="axis-layer"></g>
+            <path id="area-path"></path>
+            <path id="line-path"></path>
+            <g id="point-layer"></g>
+          </svg>
+          <div class="chart-tooltip" id="chart-tooltip" role="status" aria-live="polite"></div>
+          <div class="chart-legend"><span><i></i>監測濃度</span><span>單位 μg/m³</span></div>
+        </div>
+
+        <aside class="observation">
+          <p class="kicker dark">OBSERVATION 01</p>
+          <h3>6/22 四站同步升至<br>本期監測高點</h3>
+          <div class="mini-bars" aria-label="四測站十次採樣平均值比較">
+            <div><span>基隆</span><i style="--bar:86.1%"></i><b>8.7</b></div>
+            <div><span>汐止</span><i style="--bar:96%"></i><b>9.7</b></div>
+            <div><span>板橋</span><i style="--bar:100%"></i><b>10.1</b></div>
+            <div><span>士林</span><i style="--bar:96%"></i><b>9.7</b></div>
+          </div>
+          <p class="observation-note">資料擷取日期：2026/07/22；最新監測日：2026/07/01。手動監測約需 20 天完成，本圖不代表即時空氣品質。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="method-section" id="method">
+      <div class="method-copy">
+        <p class="kicker">STANDARD METHOD</p>
+        <h2>一筆數據，<br>需要約 20 天完成。</h2>
+        <p>手動監測不是即時讀值。從現場採樣到實驗室分析，每個環節都要通過品保與品管，才會成為正式發布的監測數據。</p>
+      </div>
+      <ol class="process" aria-label="手動監測四階段">
+        <li><span>01</span><div><b>現場放樣</b><small>全國測站每 3 天執行一次</small></div></li>
+        <li><span>02</span><div><b>連續採樣</b><small>濾紙收集 24 小時的細懸浮微粒</small></div></li>
+        <li><span>03</span><div><b>調理與量測</b><small>樣本送回實驗室進行處理與分析</small></div></li>
+        <li><span>04</span><div><b>品保後發布</b><small>完成品保／品管，約 20 天後提供資料</small></div></li>
+      </ol>
+    </section>
+
+    <section class="comparison-section">
+      <div class="section-title">
+        <div><p class="kicker dark">TWO MEASUREMENT PATHS</p><h2>手動與自動，角色不同</h2></div>
+        <p>兩種方法因量測原理不同，數據可能存在系統性差異。手動監測提供標準依據，自動監測則負責即時預警。</p>
+      </div>
+      <div class="comparison-table" role="table" aria-label="PM2.5 手動與自動監測比較">
+        <div class="table-row head" role="row"><span role="columnheader">比較項目</span><span role="columnheader">手動監測</span><span role="columnheader">自動監測</span></div>
+        <div class="table-row" role="row"><b role="cell">主要角色</b><span role="cell">空品標準的正式依據</span><span role="cell">即時資訊與預警</span></div>
+        <div class="table-row" role="row"><b role="cell">量測節奏</b><span role="cell">每 3 天採樣一次、連續 24 小時</span><span role="cell">連續自動量測</span></div>
+        <div class="table-row" role="row"><b role="cell">發布時效</b><span role="cell">約 20 天後</span><span role="cell">即時公布</span></div>
+        <div class="table-row" role="row"><b role="cell">數據處理</b><span role="cell">實驗室分析及品保／品管</span><span role="cell">新儀器通過比對測試後不再經迴歸校正</span></div>
+      </div>
+    </section>
+
+    <section class="read-section" id="read">
+      <div><p class="kicker">READ THE DATA</p><h2>三個符號，避免誤讀</h2></div>
+      <div class="symbol-grid">
+        <article><strong>—</strong><h3>無數據</h3><p>可能包含採樣失敗、儀器異常、分析失敗、未符品保、無法採樣或因故未放樣。</p></article>
+        <article><strong>ND</strong><h3>未檢出</h3><p>表示監測結果低於偵測極限 2 μg/m³，並不等於數值為零。</p></article>
+        <article><strong>空格</strong><h3>資料處理中</h3><p>樣本可能仍在調理、量測或品保程序，等待正式發布。</p></article>
+      </div>
+    </section>
+
+    <section class="source-section">
+      <p class="kicker dark">OFFICIAL DATA</p>
+      <h2>繼續探索完整監測資料</h2>
+      <p>本頁是資訊視覺化示範。需要最新監測結果、全部測站或歷史檔案時，請以環境部官方頁面為準。</p>
+      <div>
+        <a class="button dark" href="https://airtw.moenv.gov.tw/CHT/EnvMonitoring/Central/spm.aspx" target="_blank" rel="noopener noreferrer">查看手動監測成果 ↗</a>
+        <a class="text-link" href="https://data.moenv.gov.tw/dataset/detail/aqx_p_10" target="_blank" rel="noopener noreferrer">下載開放資料 →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand footer-brand"><span class="brand-orbit" aria-hidden="true"><i></i><i></i><i></i></span><span>微粒觀測誌<small>PARTICLE FIELD NOTES</small></span></div>
+    <p>資料來源：環境部空氣品質監測網、環境資料開放平臺。本站為資料設計示範，非政府機關網站。</p>
+    <a href="#top">回到頂端 ↑</a>
+  </footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
